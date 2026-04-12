@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <title>XiFan TalkCode</title>
+  </head>
+  <body>
+    <div id="root">
+      <div id="app-loading" style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:system-ui,sans-serif;">
+        <div style="text-align:center;">
+          <div style="width:32px;height:32px;border:3px solid #e5e7eb;border-top-color:#2C5FED;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 16px;"></div>
+          <p style="color:#6b7280;font-size:14px;">Loading XiFan TalkCode...</p>
+        </div>
+      </div>
+    </div>
+    <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+    <script>
+      // Catch any JS errors before React mounts
+      window.onerror = function(msg, src, line, col, err) {
+        var el = document.getElementById('app-loading');
+        if (el) {
+          el.innerHTML = '<div style="padding:40px;max-width:600px;text-align:left;">' +
+            '<h2 style="color:#dc2626;margin-bottom:12px;">Failed to load application</h2>' +
+            '<pre style="background:#f5f5f5;padding:16px;border-radius:8px;font-size:12px;overflow:auto;max-height:300px;white-space:pre-wrap;word-break:break-word;">' +
+            msg + '\n\nSource: ' + src + '\nLine: ' + line + ', Col: ' + col +
+            (err && err.stack ? '\n\nStack:\n' + err.stack : '') +
+            '</pre>' +
+            '<button onclick="location.reload()" style="margin-top:16px;padding:8px 16px;background:#2C5FED;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;">Reload</button></div>';
+        }
+      };
+      window.addEventListener('unhandledrejection', function(e) {
+        var el = document.getElementById('app-loading');
+        if (el) {
+          el.innerHTML = '<div style="padding:40px;max-width:600px;text-align:left;">' +
+            '<h2 style="color:#dc2626;margin-bottom:12px;">Failed to load application</h2>' +
+            '<pre style="background:#f5f5f5;padding:16px;border-radius:8px;font-size:12px;overflow:auto;max-height:300px;white-space:pre-wrap;word-break:break-word;">' +
+            'Unhandled Promise Rejection:\n' + (e.reason ? (e.reason.message || e.reason) : 'Unknown error') +
+            (e.reason && e.reason.stack ? '\n\nStack:\n' + e.reason.stack : '') +
+            '</pre>' +
+            '<button onclick="location.reload()" style="margin-top:16px;padding:8px 16px;background:#2C5FED;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;">Reload</button></div>';
+        }
+      });
+    </script>
+    <script type="module" src="/main.jsx"></script>
+  </body>
+</html> 

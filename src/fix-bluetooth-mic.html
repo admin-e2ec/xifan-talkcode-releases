@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>蓝牙麦克风修复工具</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .device-list {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        .device-item {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .device-item:hover {
+            border-color: #007aff;
+            background: #f0f8ff;
+        }
+        .device-item.selected {
+            border-color: #007aff;
+            background: #e8f4ff;
+            font-weight: bold;
+        }
+        .device-item.built-in {
+            border-color: #ff9500;
+        }
+        .device-label {
+            font-size: 14px;
+            color: #333;
+        }
+        .device-id {
+            font-size: 11px;
+            color: #999;
+            margin-top: 3px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 11px;
+            border-radius: 3px;
+            margin-left: 10px;
+        }
+        .badge-built-in {
+            background: #ff9500;
+            color: white;
+        }
+        .badge-bluetooth {
+            background: #007aff;
+            color: white;
+        }
+        button {
+            background: #007aff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .status.info {
+            background: #e8f4ff;
+            border: 1px solid #007aff;
+            color: #007aff;
+        }
+        .status.success {
+            background: #e8ffe8;
+            border: 1px solid #00c853;
+            color: #00c853;
+        }
+        .status.error {
+            background: #ffe8e8;
+            border: 1px solid #ff5252;
+            color: #ff5252;
+        }
+        .current-settings {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 蓝牙麦克风修复工具</h1>
+        <p class="subtitle">XiFan TalkCode - 音频输入设备配置</p>
+
+        <div id="current-settings" class="current-settings"></div>
+
+        <button onclick="requestPermission()">1. 请求麦克风权限</button>
+        <button onclick="listDevices()" disabled id="list-btn">2. 扫描音频设备</button>
+        <button onclick="applyFix()" disabled id="apply-btn">3. 应用修复</button>
+
+        <div id="status" style="margin-top: 20px;"></div>
+
+        <div id="devices" class="device-list" style="display: none;">
+            <h3>可用的音频输入设备：</h3>
+            <div id="device-items"></div>
+        </div>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
+            <h3>使用说明：</h3>
+            <ol>
+                <li>点击"请求麦克风权限"授予浏览器访问权限</li>
+                <li>点击"扫描音频设备"查看所有可用设备</li>
+                <li>选择您想使用的蓝牙耳机麦克风</li>
+                <li>点击"应用修复"保存设置</li>
+                <li>返回 XiFan TalkCode 应用并刷新（Cmd+R）</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        let devices = [];
+        let selectedDeviceId = null;
+
+        function showCurrentSettings() {
+            const preferBuiltIn = localStorage.getItem('preferBuiltInMic');
+            const selectedMic = localStorage.getItem('selectedMicDeviceId');
+            const preferredLanguage = localStorage.getItem('preferredLanguage');
+
+            document.getElementById('current-settings').innerHTML = `
+                <strong>当前设置：</strong><br>
+                preferBuiltInMic: ${preferBuiltIn || '(未设置)'}<br>
+                selectedMicDeviceId: ${selectedMic || '(未设置)'}<br>
+                preferredLanguage: ${preferredLanguage || '(未设置)'}
+            `;
+        }
+
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = `status ${type}`;
+            statusDiv.innerHTML = message;
+            statusDiv.style.display = 'block';
+        }
+
+        async function requestPermission() {
+            try {
+                showStatus('正在请求麦克风权限...', 'info');
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                stream.getTracks().forEach(track => track.stop());
+                showStatus('✅ 麦克风权限已授予！', 'success');
+                document.getElementById('list-btn').disabled = false;
+                await listDevices();
+            } catch (error) {
+                showStatus(`❌ 权限请求失败: ${error.message}`, 'error');
+            }
+        }
+
+        async function listDevices() {
+            try {
+                showStatus('正在扫描音频设备...', 'info');
+
+                const allDevices = await navigator.mediaDevices.enumerateDevices();
+                devices = allDevices.filter(d => d.kind === 'audioinput');
+
+                if (devices.length === 0) {
+                    showStatus('❌ 未检测到音频输入设备', 'error');
+                    return;
+                }
+
+                const deviceItemsDiv = document.getElementById('device-items');
+                deviceItemsDiv.innerHTML = '';
+
+                devices.forEach((device, index) => {
+                    const isBuiltIn = device.label.toLowerCase().includes('built-in') ||
+                                     device.label.toLowerCase().includes('内置');
+                    const isBluetooth = device.label.toLowerCase().includes('bluetooth') ||
+                                       device.label.toLowerCase().includes('蓝牙') ||
+                                       device.label.toLowerCase().includes('airpods') ||
+                                       device.label.toLowerCase().includes('headset');
+
+                    const div = document.createElement('div');
+                    div.className = `device-item ${isBuiltIn ? 'built-in' : ''}`;
+                    div.onclick = () => selectDevice(device.deviceId);
+
+                    div.innerHTML = `
+                        <div class="device-label">
+                            ${device.label || `设备 ${index + 1}`}
+                            ${isBuiltIn ? '<span class="badge badge-built-in">内置</span>' : ''}
+                            ${isBluetooth ? '<span class="badge badge-bluetooth">蓝牙</span>' : ''}
+                        </div>
+                        <div class="device-id">${device.deviceId}</div>
+                    `;
+
+                    deviceItemsDiv.appendChild(div);
+                });
+
+                document.getElementById('devices').style.display = 'block';
+                showStatus(`✅ 找到 ${devices.length} 个音频输入设备`, 'success');
+                document.getElementById('apply-btn').disabled = false;
+            } catch (error) {
+                showStatus(`❌ 扫描设备失败: ${error.message}`, 'error');
+            }
+        }
+
+        function selectDevice(deviceId) {
+            selectedDeviceId = deviceId;
+
+            // Update UI
+            document.querySelectorAll('.device-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            const device = devices.find(d => d.deviceId === deviceId);
+            showStatus(`✅ 已选择: ${device.label}`, 'success');
+        }
+
+        function applyFix() {
+            if (!selectedDeviceId) {
+                showStatus('❌ 请先选择一个设备', 'error');
+                return;
+            }
+
+            try {
+                // 关闭"优先内置麦克风"
+                localStorage.setItem('preferBuiltInMic', 'false');
+
+                // 设置选定的设备
+                localStorage.setItem('selectedMicDeviceId', selectedDeviceId);
+
+                const device = devices.find(d => d.deviceId === selectedDeviceId);
+
+                showStatus(`
+                    ✅ 设置已保存！<br><br>
+                    <strong>已选择设备：</strong> ${device.label}<br>
+                    <strong>设备ID：</strong> ${selectedDeviceId.slice(0, 20)}...<br><br>
+                    <strong>请返回 XiFan TalkCode 并刷新页面 (Cmd+R)</strong>
+                `, 'success');
+
+                showCurrentSettings();
+
+            } catch (error) {
+                showStatus(`❌ 保存设置失败: ${error.message}`, 'error');
+            }
+        }
+
+        // 初始化
+        showCurrentSettings();
+    </script>
+</body>
+</html>

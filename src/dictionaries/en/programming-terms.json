@@ -1,0 +1,19 @@
+{
+  "terms": {
+    "function": "function",
+    "variable": "variable",
+    "class": "class",
+    "import": "import",
+    "export": "export",
+    "const": "const",
+    "let": "let",
+    "var": "var",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "return": "return",
+    "async": "async",
+    "await": "await"
+  }
+}

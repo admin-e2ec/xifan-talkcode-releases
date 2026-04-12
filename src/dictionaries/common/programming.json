@@ -1,0 +1,11 @@
+{
+  "if": "if",
+  "else": "else",
+  "for": "for",
+  "while": "while",
+  "function": "function",
+  "class": "class",
+  "return": "return",
+  "import": "import",
+  "export": "export"
+}

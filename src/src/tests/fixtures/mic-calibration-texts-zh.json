@@ -1,0 +1,106 @@
+{
+  "basic": [
+    {
+      "id": "zh-b-1",
+      "text": "你好，开始编程",
+      "keywords": ["你好", "编程"],
+      "targetAccuracy": 0.90,
+      "description": "基础问候和动作"
+    },
+    {
+      "id": "zh-b-2",
+      "text": "导入 React 组件",
+      "keywords": ["导入", "React", "组件"],
+      "targetAccuracy": 0.90,
+      "description": "常用技术术语"
+    },
+    {
+      "id": "zh-b-3",
+      "text": "定义一个常量",
+      "keywords": ["定义", "常量"],
+      "targetAccuracy": 0.90,
+      "description": "基础编程概念"
+    },
+    {
+      "id": "zh-b-4",
+      "text": "运行测试用例",
+      "keywords": ["运行", "测试", "用例"],
+      "targetAccuracy": 0.90,
+      "description": "测试相关术语"
+    },
+    {
+      "id": "zh-b-5",
+      "text": "提交代码到仓库",
+      "keywords": ["提交", "代码", "仓库"],
+      "targetAccuracy": 0.90,
+      "description": "版本控制基础"
+    }
+  ],
+  "intermediate": [
+    {
+      "id": "zh-i-1",
+      "text": "创建一个名为 getUserInfo 的异步函数",
+      "keywords": ["创建", "getUserInfo", "异步", "函数"],
+      "targetAccuracy": 0.85,
+      "description": "函数定义和命名"
+    },
+    {
+      "id": "zh-i-2",
+      "text": "使用 useState 钩子管理组件状态",
+      "keywords": ["useState", "钩子", "管理", "组件", "状态"],
+      "targetAccuracy": 0.85,
+      "description": "React Hooks"
+    },
+    {
+      "id": "zh-i-3",
+      "text": "配置 ESLint 规则检查代码质量",
+      "keywords": ["配置", "ESLint", "规则", "检查", "代码质量"],
+      "targetAccuracy": 0.85,
+      "description": "代码质量工具"
+    },
+    {
+      "id": "zh-i-4",
+      "text": "实现一个防抖函数优化性能",
+      "keywords": ["实现", "防抖", "函数", "优化", "性能"],
+      "targetAccuracy": 0.85,
+      "description": "性能优化概念"
+    },
+    {
+      "id": "zh-i-5",
+      "text": "部署应用到 Vercel 云平台",
+      "keywords": ["部署", "应用", "Vercel", "云平台"],
+      "targetAccuracy": 0.85,
+      "description": "云部署相关"
+    }
+  ],
+  "advanced": [
+    {
+      "id": "zh-a-1",
+      "text": "使用 TypeScript 泛型约束参数类型实现类型安全",
+      "keywords": ["TypeScript", "泛型", "约束", "参数", "类型", "类型安全"],
+      "targetAccuracy": 0.80,
+      "description": "TypeScript 高级特性"
+    },
+    {
+      "id": "zh-a-2",
+      "text": "实现一个基于 Promise 的缓存机制处理异步数据",
+      "keywords": ["实现", "Promise", "缓存", "机制", "异步", "数据"],
+      "targetAccuracy": 0.80,
+      "description": "异步编程模式"
+    },
+    {
+      "id": "zh-a-3",
+      "text": "配置 Webpack 模块联邦实现微前端架构的跨应用通信",
+      "keywords": ["配置", "Webpack", "模块联邦", "微前端", "架构", "跨应用", "通信"],
+      "targetAccuracy": 0.80,
+      "description": "前端架构和工程化"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "language": "zh",
+    "totalCount": 13,
+    "createdAt": "2026-02-05",
+    "description": "XiFan TalkCode 中文麦克风测试文本库"
+  }
+}

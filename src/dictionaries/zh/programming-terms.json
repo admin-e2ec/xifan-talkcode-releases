@@ -1,0 +1,18 @@
+{
+  "terms": {
+    "函数": "function",
+    "变量": "variable",
+    "类": "class",
+    "导入": "import",
+    "导出": "export",
+    "常量": "const",
+    "返回": "return",
+    "异步": "async",
+    "等待": "await",
+    "如果": "if",
+    "否则": "else",
+    "如果否则": "if else",
+    "循环": "for",
+    "当": "while"
+  }
+}

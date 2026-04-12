@@ -1,0 +1,11 @@
+{
+  "terms": {
+    "関数": "function",
+    "変数": "variable",
+    "クラス": "class",
+    "インポート": "import",
+    "エクスポート": "export",
+    "定数": "const",
+    "戻り値": "return"
+  }
+}
